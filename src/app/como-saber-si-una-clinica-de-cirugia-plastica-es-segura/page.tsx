@@ -207,6 +207,20 @@ export default function ClinicaSeguraPage() {
       <article>
         {/* HERO */}
         <section className="relative overflow-hidden bg-gradient-to-br from-[#0F4A44] via-[#17675E] to-[#2FA79C] pt-32 pb-20 md:pt-40 md:pb-28">
+          <div className="absolute inset-0" aria-hidden="true">
+            <img
+              src="/images/19.webp"
+              alt="Quirófano habilitado de Tiffany Esthetic Group IPS en Cali"
+              className="w-full h-full object-cover"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to right, rgba(15,74,68,0.96) 0%, rgba(15,74,68,0.9) 45%, rgba(23,103,94,0.72) 70%, rgba(47,167,156,0.4) 100%)",
+              }}
+            />
+          </div>
           <div
             className="absolute inset-0 opacity-[0.06]"
             aria-hidden="true"
