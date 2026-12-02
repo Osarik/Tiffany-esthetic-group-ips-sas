@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata, clampDescription } from "@/lib/metadata";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import Container from "@/components/ui/Container";
@@ -342,6 +343,16 @@ export default function EquipoPage() {
                     </div>
                   </div>
                 </div>
+                <p className="mt-6 text-sm text-text-main/70 font-body">
+                  ¿Quieres verificar estos criterios antes de elegir?{" "}
+                  <Link
+                    href="/como-saber-si-una-clinica-de-cirugia-plastica-es-segura"
+                    className="text-primary font-semibold hover:underline"
+                  >
+                    Lee la guía de seguridad
+                  </Link>
+                  .
+                </p>
               </AnimateInView>
             </div>
           </Container>

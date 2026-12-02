@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata, clampDescription } from "@/lib/metadata";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
@@ -233,6 +234,22 @@ export default function ServiciosPage() {
         </AnimateInView>
 
         <ServiceTabs whatsappUrl={whatsappUrl} />
+
+        <section className="bg-white pb-8">
+          <Container>
+            <div className="mx-auto max-w-4xl rounded-2xl border border-primary/20 bg-primary/5 p-6 text-center">
+              <p className="text-sm md:text-base text-text-main/80 font-body">
+                ¿Estás comparando clínicas antes de decidir? Verifica primero la habilitación y la especialidad del cirujano.
+              </p>
+              <Link
+                href="/como-saber-si-una-clinica-de-cirugia-plastica-es-segura"
+                className="mt-2 inline-block text-sm font-body font-semibold text-primary hover:underline"
+              >
+                Cómo saber si una clínica de cirugía plástica es segura
+              </Link>
+            </div>
+          </Container>
+        </section>
 
         {/* ─── BENEFICIOS ───────────────────────────────────────── */}
         <AnimateInView as="section" variant="fadeUp" className="bg-[#FBFBF9] py-20 md:py-28 overflow-hidden">

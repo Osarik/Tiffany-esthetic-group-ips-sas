@@ -37,6 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/instalaciones", priority: 0.8 },
     { path: "/equipo", priority: 0.8 },
     { path: "/preguntas-frecuentes", priority: 0.8 },
+    {
+      path: "/como-saber-si-una-clinica-de-cirugia-plastica-es-segura",
+      priority: 0.8,
+    },
     { path: "/blefaroplastia", priority: 0.7 },
     { path: "/lifting-facial", priority: 0.7 },
     { path: "/lipoescultura-lipoinyeccion-glutea-cali", priority: 0.7 },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata, clampDescription } from "@/lib/metadata";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
@@ -340,6 +341,13 @@ export default function InstalacionesPage() {
                   autoridades sanitarias de Colombia. No es solo una
                   recomendación, es un requisito para garantizar tu seguridad.
                 </p>
+                <Link
+                  href="/como-saber-si-una-clinica-de-cirugia-plastica-es-segura"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-body font-semibold text-primary hover:underline"
+                >
+                  Cómo verificar una clínica segura
+                  <span aria-hidden="true">→</span>
+                </Link>
                 <div className="mt-6 space-y-4">
                   {[
                     {

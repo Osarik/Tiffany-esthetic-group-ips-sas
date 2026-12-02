@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Container from "@/components/ui/Container";
 import Heading from "@/components/ui/Heading";
@@ -293,6 +294,13 @@ export default async function ServiceLandingPage({ params }: Props) {
                     Todos los procedimientos se realizan en instalaciones habilitadas por la Secretaría de Salud,
                     con personal calificado y protocolos de bioseguridad que cumplen la Resolución 3100 de 2019 del Ministerio de Salud.
                   </p>
+                  <Link
+                    href="/como-saber-si-una-clinica-de-cirugia-plastica-es-segura"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-body font-semibold text-primary hover:underline"
+                  >
+                    Cómo verificar una clínica segura antes de operarte
+                    <span aria-hidden="true">→</span>
+                  </Link>
                   <div className={`mt-6 ${catDesign.iconBg} rounded-xl p-5 border ${catDesign.cardBorder}`}>
                     <p className="text-sm font-body font-semibold text-text-dark">
                       Todo procedimiento requiere valoración médica presencial, exámenes preoperatorios y consentimiento informado.

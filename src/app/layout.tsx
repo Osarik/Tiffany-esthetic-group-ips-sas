@@ -379,6 +379,11 @@ export default function RootLayout({
                           </Link>
                         </li>
                         <li>
+                          <Link href="/como-saber-si-una-clinica-de-cirugia-plastica-es-segura" className="text-sm font-body text-white/50 hover:text-primary transition-colors no-underline">
+                            Cómo elegir una clínica segura
+                          </Link>
+                        </li>
+                        <li>
                           <Link href="/politica-de-cookies" className="text-sm font-body text-white/50 hover:text-primary transition-colors no-underline">
                             Política de Cookies
                           </Link>

@@ -101,6 +101,7 @@ Main pages and their content:
 - `/instalaciones` — Facilities: surgery room, consultation offices, sterilization, waiting room and surgical equipment.
 - `/equipo` — Medical team gallery.
 - `/preguntas-frecuentes` — FAQ grouped by category (procedures, licensing, surgical process, medical assessment, facilities, post-op care, team, pricing).
+- `/como-saber-si-una-clinica-de-cirugia-plastica-es-segura` — Patient safety guide: how to verify a plastic surgery clinic (REPS, ReTHUS, SCCP, facilities, red flags).
 - `/politica-de-privacidad` — Personal data policy (Ley 1581/2012, Habeas Data rights).
 - `/terminos-y-condiciones` — Terms and conditions, medical disclaimer, jurisdiction of Cali.
 - `/derechos-y-deberes` — Patient rights and duties (Res. 434/2012).
@@ -233,6 +234,7 @@ Estas páginas independientes desarrollan procedimientos individuales con más d
 - `/instalaciones` — Sala de cirugía, consultorios, esterilización, sala de espera y equipo quirúrgico.
 - `/equipo` — Galería del equipo médico.
 - `/preguntas-frecuentes` — FAQ por categorías (procedimientos, habilitación, proceso quirúrgico, valoración, instalaciones, postoperatorio, equipo, precios).
+- `/como-saber-si-una-clinica-de-cirugia-plastica-es-segura` — Guía de seguridad: cómo verificar una clínica de cirugía plástica (REPS, ReTHUS, SCCP, instalaciones y señales de alerta).
 - `/politica-de-privacidad` — Tratamiento de datos personales (Ley 1581/2012, derechos Habeas Data).
 - `/terminos-y-condiciones` — Términos, descargo médico y jurisdicción de Cali.
 - `/derechos-y-deberes` — Derechos y deberes del paciente (Res. 434/2012).

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata, clampDescription } from "@/lib/metadata";
 import Container from "@/components/ui/Container";
 import AnimateInView, { StaggerGrid, StaggerItem } from "@/components/ui/AnimateInView";
@@ -466,6 +467,18 @@ export default function FAQsPage() {
                 </div>
 
                 <aside className="space-y-6 text-sm font-body text-[#223231]/70">
+                  <div className="bg-white rounded-2xl p-6 border border-[#2FA79C]/10 shadow-sm">
+                    <h3 className="font-heading font-bold text-[#223231] text-base mb-2">Antes de operarte</h3>
+                    <p className="text-[#223231]/60 font-body text-sm leading-relaxed">
+                      Verifica la habilitación de la clínica y la especialidad del cirujano en los registros oficiales.
+                    </p>
+                    <Link
+                      href="/como-saber-si-una-clinica-de-cirugia-plastica-es-segura"
+                      className="mt-3 inline-block text-sm font-body font-semibold text-[#2FA79C] hover:underline"
+                    >
+                      Leer la guía de seguridad
+                    </Link>
+                  </div>
                   <div className="bg-white rounded-2xl p-6 border border-[#2FA79C]/10 shadow-sm">
                     <h3 className="font-heading font-bold text-[#223231] text-base mb-3">Información de contacto</h3>
                     <div className="space-y-4">
