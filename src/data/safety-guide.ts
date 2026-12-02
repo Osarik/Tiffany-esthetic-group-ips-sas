@@ -63,27 +63,14 @@ export const safetySteps: SafetyStep[] = [
       "Confirma que la especialidad registrada sea «Cirugía Plástica, Estética y Reconstructiva».",
       "Verifica que no tenga sanciones ético-disciplinarias.",
       "Contrasta el nombre con el que aparece en la publicidad y en el consentimiento.",
+      "La SCCP es un gremio científico: pertenecer a él suma, pero no es un requisito legal para ejercer.",
     ],
     warning:
       "Que aparezca como «médico general» no lo habilita para operar cirugía plástica. Si no tiene la especialidad registrada, no es cirujano plástico.",
   },
   {
-    id: "sccp",
-    number: "03",
-    title: "Confirma la certificación del gremio (SCCP)",
-    summary:
-      "La SCCP es la sociedad científica de la especialidad. Su certificación es voluntaria, pero acredita formación, actualización continua y compromiso ético.",
-    points: [
-      "Busca al cirujano en el directorio de cirugiaplastica.org.co.",
-      "La certificación SCCP no reemplaza el ReTHUS: lo complementa.",
-      "Pregunta si el cirujano es miembro y desde cuándo.",
-    ],
-    warning:
-      "Que un médico pertenezca a una sociedad no siempre significa que sea cirujano plástico certificado. Verifica siempre el ReTHUS.",
-  },
-  {
     id: "instalaciones",
-    number: "04",
+    number: "03",
     title: "Revisa las instalaciones y el quirófano",
     summary:
       "Una cirugía plástica requiere un quirófano habilitado, esterilización, farmacia y área de recuperación. No es un procedimiento de consultorio.",
@@ -98,7 +85,7 @@ export const safetySteps: SafetyStep[] = [
   },
   {
     id: "equipo",
-    number: "05",
+    number: "04",
     title: "Confirma el equipo de anestesia y recuperación",
     summary:
       "La seguridad de una cirugía no depende solo del cirujano. El anestesiólogo, el instrumentador y la enfermería recuperadora son parte del equipo.",
@@ -112,19 +99,34 @@ export const safetySteps: SafetyStep[] = [
       "Si la anestesia la administra el mismo cirujano o no hay área de recuperación, el riesgo aumenta.",
   },
   {
-    id: "proceso",
-    number: "06",
-    title: "Revisa el proceso clínico antes de pagar",
+    id: "valoracion",
+    number: "05",
+    title: "Exige una valoración presencial y exámenes preoperatorios",
     summary:
-      "Una clínica seria valora tu caso en persona, pide exámenes, explica riesgos y te da tiempo para decidir.",
+      "La decisión no se toma por chat ni por redes sociales. Una valoración presencial permite evaluar tu anatomía, tu historia clínica y los riesgos de tu caso.",
     points: [
-      "Exige valoración médica presencial antes de cualquier pago.",
-      "Confirma que soliciten exámenes preoperatorios.",
-      "Lee el consentimiento informado y pregunta los riesgos.",
-      "Pide el plan de recuperación y los controles posteriores.",
+      "Exige una consulta presencial antes de cualquier pago.",
+      "Confirma que soliciten los exámenes preoperatorios que tu caso requiera.",
+      "Pregunta por tus antecedentes y por las contraindicaciones.",
+      "Desconfía de cotizaciones por chat sin evaluación médica.",
     ],
     warning:
-      "Si te presionan con descuentos, te cotizan por chat sin verte o no te entregan consentimiento, es una señal de alerta.",
+      "Si te dan un precio cerrado sin verte, o te piden abono antes de la valoración, es una señal de alerta.",
+  },
+  {
+    id: "seguimiento",
+    number: "06",
+    title: "Revisa el consentimiento, la recuperación y el seguimiento",
+    summary:
+      "La cirugía no termina en el quirófano. Un plan claro de recuperación y controles programados es parte de la seguridad.",
+    points: [
+      "Lee el consentimiento informado y pregunta los riesgos.",
+      "Pide el plan de recuperación y los signos de alarma.",
+      "Confirma quién te atiende si hay una complicación.",
+      "Verifica que haya controles postoperatorios programados.",
+    ],
+    warning:
+      "Si no te entregan consentimiento por escrito o no hay un canal claro para urgencias, no avances.",
   },
 ];
 
@@ -228,8 +230,8 @@ export const safetyFaqs: SafetyFaq[] = [
     a: "Revisa la habilitación de la clínica, la especialidad del cirujano, las instalaciones, el equipo de anestesia, los exámenes preoperatorios, el consentimiento informado y el plan de recuperación. Si algo no te lo pueden demostrar por escrito, no avances.",
   },
   {
-    q: "¿La certificación de la SCCP es obligatoria?",
-    a: "No. La obligación legal es tener el título de especialista y estar inscrito en el ReTHUS. La certificación de la Sociedad Colombiana de Cirugía Plástica es voluntaria y acredita actualización y compromiso ético, pero no reemplaza el registro oficial.",
+    q: "¿Es obligatorio que el cirujano pertenezca a la SCCP?",
+    a: "No. La SCCP es un gremio científico voluntario. La obligación legal es tener el título de especialista y estar inscrito en el ReTHUS. Pertenecer a la SCCP suma en actualización y compromiso ético, pero no es un requisito para ejercer ni reemplaza el registro oficial.",
   },
   {
     q: "¿Cómo denunciar una clínica irregular en Colombia?",
@@ -280,12 +282,7 @@ export const officialSources: OfficialSource[] = [
   },
   {
     entity: "Sociedad Colombiana de Cirugía Plástica Estética y Reconstructiva",
-    label: "Directorio de cirujanos miembros",
+    label: "Directorio de cirujanos miembros (gremio científico, no requisito legal)",
     url: "https://cirugiaplastica.org.co/buscar-cirujano/",
-  },
-  {
-    entity: "Sociedad Colombiana de Cirugía Plástica Estética y Reconstructiva",
-    label: "¿Por qué la certificación SCCP?",
-    url: "https://cirugiaplastica.org.co/por-que-la-certificacion-sccp/",
   },
 ];

@@ -22,7 +22,7 @@ const WHATSAPP =
 export const metadata: Metadata = buildMetadata({
   title: "Cómo saber si una clínica de cirugía plástica es segura",
   description:
-    "Verifica una clínica de cirugía plástica en Colombia paso a paso: REPS, ReTHUS, certificación SCCP, instalaciones y señales de alerta. Checklist incluido.",
+    "Verifica una clínica de cirugía plástica en Colombia paso a paso: REPS, ReTHUS, instalaciones, equipo de anestesia y señales de alerta. Checklist incluido.",
   path: PATH,
   type: "article",
 });
@@ -153,6 +153,45 @@ function BlockHeader({
           {intro}
         </p>
       )}
+    </div>
+  );
+}
+
+function ScheduleCta({
+  title,
+  text,
+  secondary,
+}: {
+  title: string;
+  text: string;
+  secondary?: { href: string; label: string };
+}) {
+  return (
+    <div className="mt-10 rounded-2xl border border-primary/20 bg-white p-6 md:p-8 text-center shadow-sm">
+      <h3 className="font-heading font-bold text-text-dark text-xl md:text-2xl text-balance">
+        {title}
+      </h3>
+      <p className="mt-2 max-w-2xl mx-auto text-sm md:text-base text-text-main/80 font-body leading-relaxed">
+        {text}
+      </p>
+      <div className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
+        <a
+          href={WHATSAPP}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4A44] px-7 py-3 text-sm font-body font-bold text-white no-underline transition-colors hover:bg-[#17675E]"
+        >
+          Agendar valoración médica
+        </a>
+        {secondary && (
+          <Link
+            href={secondary.href}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0F4A44]/25 px-7 py-3 text-sm font-body font-semibold text-[#0F4A44] no-underline transition-colors hover:bg-[#0F4A44]/5"
+          >
+            {secondary.label}
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
@@ -399,6 +438,14 @@ export default function ClinicaSeguraPage() {
               </article>
             ))}
           </div>
+
+          <div className="max-w-4xl mx-auto">
+            <ScheduleCta
+              title="¿Ya verificaste los seis pasos?"
+              text="Si tu caso requiere una cirugía, el siguiente paso es una valoración presencial. Revisamos tus antecedentes, tus exámenes y te explicamos riesgos y alternativas."
+              secondary={{ href: "/instalaciones", label: "Ver instalaciones" }}
+            />
+          </div>
         </Block>
 
         {/* REQUISITOS */}
@@ -522,6 +569,14 @@ export default function ClinicaSeguraPage() {
               ))}
             </ul>
           </div>
+
+          <div className="max-w-4xl mx-auto">
+            <ScheduleCta
+              title="Si marcaste la mayoría, estás lista para la valoración"
+              text="Una consulta presencial resuelve las dudas que quedan y permite definir si el procedimiento es adecuado para tu caso."
+              secondary={{ href: "/equipo", label: "Conocer al equipo" }}
+            />
+          </div>
         </Block>
 
         {/* DENUNCIA */}
@@ -594,7 +649,7 @@ export default function ClinicaSeguraPage() {
                 {
                   label: "Equipo",
                   value:
-                    "Cirujanos plásticos, algunos miembros de la SCCP, y anestesiólogos de la S.C.A.R.E.",
+                    "Cirujanos plásticos con especialidad registrada en el ReTHUS y anestesiólogos de la S.C.A.R.E.",
                 },
                 {
                   label: "Contacto",
@@ -627,6 +682,23 @@ export default function ClinicaSeguraPage() {
                   {link.label}
                 </Link>
               ))}
+            </div>
+
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4A44] px-7 py-3 text-sm font-body font-bold text-white no-underline transition-colors hover:bg-[#17675E]"
+              >
+                Agendar valoración médica
+              </a>
+              <Link
+                href="/preguntas-frecuentes"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0F4A44]/25 px-7 py-3 text-sm font-body font-semibold text-[#0F4A44] no-underline transition-colors hover:bg-[#0F4A44]/5"
+              >
+                Ver preguntas frecuentes
+              </Link>
             </div>
 
             <div className="mt-6 rounded-xl border border-silver/30 bg-[#FBFBF9] p-5">
