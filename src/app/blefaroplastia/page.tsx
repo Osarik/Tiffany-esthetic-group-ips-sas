@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata, clampDescription } from "@/lib/metadata";
 import Container from "@/components/ui/Container";
 import Heading from "@/components/ui/Heading";
@@ -641,6 +642,32 @@ export default function BlefaroplastiaPage() {
             ))}
           </div>
         </Section>
+
+        <div className="bg-white py-10">
+          <Container>
+            <div className="rounded-3xl border border-primary/20 bg-primary/5 p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-8">
+              <div>
+                <p className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-[#1B6E66]">
+                  Guía completa
+                </p>
+                <h2 className="mt-2 font-heading text-xl font-bold text-text-dark md:text-2xl">
+                  ¿La blefaroplastia es suficiente o necesitas un lifting facial?
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm text-text-main/80 font-body leading-relaxed">
+                  Revisa la guía de rejuvenecimiento facial por zonas para
+                  entender cómo se combinan la mirada, el tercio medio y el
+                  cuello.
+                </p>
+              </div>
+              <Link
+                href="/rejuvenecimiento-facial-cali"
+                className="mt-4 inline-flex shrink-0 items-center justify-center rounded-full bg-[#0F4A44] px-6 py-3 text-sm font-body font-bold text-white no-underline transition-colors hover:bg-[#17675E] md:mt-0"
+              >
+                Ver guía de rejuvenecimiento facial →
+              </Link>
+            </div>
+          </Container>
+        </div>
 
         <Section id="faq" className="bg-white">
           <SectionHeader
