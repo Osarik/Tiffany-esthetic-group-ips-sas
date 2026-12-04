@@ -34,7 +34,8 @@ export const medicalReviewer: {
   rethus: string;
 } | null = null;
 
-export const LAST_REVIEWED = "2026-12-02";
+export const LAST_REVIEWED = "2026-12-04";
+export const LAST_REVIEWED_LABEL = "4 de diciembre de 2026";
 
 export const safetySteps: SafetyStep[] = [
   {
@@ -168,17 +169,21 @@ export const safetyRequirements: SafetyRequirement[] = [
   },
 ];
 
-export const warningSigns: string[] = [
-  "No aparece en el REPS o el servicio de cirugía plástica no está habilitado.",
-  "El cirujano no aparece en el ReTHUS con la especialidad.",
-  "Te proponen operar en un spa, apartamento, oficina o consultorio sin quirófano.",
-  "No hacen valoración presencial ni piden exámenes preoperatorios.",
+export const eliminatoryWarningSigns: string[] = [
+  "No aparece en el REPS o el servicio de cirugía plástica no está habilitado en esa sede.",
+  "El cirujano no aparece en el ReTHUS con la especialidad de cirugía plástica.",
+  "Te proponen operar en un spa, apartamento, oficina o consultorio sin quirófano habilitado.",
+  "No hay anestesiólogo ni área de recuperación para el procedimiento.",
+  "No hacen valoración presencial ni solicitan exámenes preoperatorios antes de cobrar.",
+];
+
+export const cumulativeWarningSigns: string[] = [
   "Te presionan con descuentos, cupos limitados u ofertas que vencen hoy.",
-  "No te entregan consentimiento informado ni historia clínica.",
-  "No hay anestesiólogo ni área de recuperación.",
-  "Prometen resultados garantizados o «cero riesgos».",
-  "Todo se maneja por redes sociales, sin dirección verificable.",
   "Te piden pagos en efectivo sin factura.",
+  "Todo se maneja por redes sociales, sin dirección verificable.",
+  "No te entregan consentimiento informado ni historia clínica.",
+  "Prometen resultados garantizados o «cero riesgos».",
+  "Evitan responder por escrito quién es el cirujano y qué registros tiene.",
 ];
 
 export const safetyChecklist: string[] = [
@@ -199,7 +204,7 @@ export const safetyChecklist: string[] = [
 export const safetyFaqs: SafetyFaq[] = [
   {
     q: "¿Cómo saber si una clínica de cirugía plástica es segura?",
-    a: "Verifica tres registros: que la IPS esté habilitada en el REPS, que el cirujano tenga la especialidad registrada en el ReTHUS y que el procedimiento se realice en un quirófano habilitado con anestesiólogo y área de recuperación. Si alguna de las tres no se puede comprobar, no es una clínica segura para operarte.",
+    a: "Debe cumplir unos mínimos verificables: IPS habilitada en el REPS, cirujano con la especialidad de cirugía plástica registrada en el ReTHUS y procedimiento en un quirófano habilitado con anestesiólogo y área de recuperación. Si falta uno de esos mínimos, no avances. Cumplirlos reduce el riesgo, pero no garantiza por sí solo un resultado ni elimina todos los riesgos.",
   },
   {
     q: "¿Cómo verificar si una clínica está habilitada en Colombia?",
@@ -219,11 +224,11 @@ export const safetyFaqs: SafetyFaq[] = [
   },
   {
     q: "¿Qué requisitos debe cumplir una clínica de cirugía plástica?",
-    a: "Debe cumplir los estándares de la Resolución 3100 de 2019: talento humano, infraestructura, dotación, medicamentos y dispositivos, procesos prioritarios, historia clínica e interdependencia. En la práctica, eso se traduce en quirófano habilitado, anestesiólogo, esterilización, farmacia y área de recuperación.",
+    a: "Debe cumplir los estándares de la Resolución 3100 de 2019: talento humano, infraestructura, dotación, medicamentos y dispositivos, procesos prioritarios, historia clínica e interdependencia. En la práctica, eso se traduce en quirófano habilitado, anestesiólogo, esterilización, farmacia y área de recuperación. La acreditación en salud es un nivel superior voluntario, no un requisito legal.",
   },
   {
     q: "¿Cómo identificar una clínica clandestina?",
-    a: "Señales claras: no aparece en el REPS, el cirujano no está en el ReTHUS con la especialidad, opera en un spa o apartamento, no hace valoración presencial ni exámenes, presiona con descuentos, no entrega consentimiento ni historia clínica y promete resultados garantizados.",
+    a: "Hay señales eliminatorias: no aparece en el REPS, el cirujano no tiene la especialidad en el ReTHUS, o te proponen operar sin quirófano habilitado, anestesiólogo y recuperación. Cualquiera de ellas basta para no operarte allí. Otras señales, como presión comercial, pagos sin factura o promesas de «cero riesgos», suman riesgo y no se compensan con una buena fachada.",
   },
   {
     q: "¿Qué revisar antes de una cirugía plástica?",
@@ -236,6 +241,10 @@ export const safetyFaqs: SafetyFaq[] = [
   {
     q: "¿Cómo denunciar una clínica irregular en Colombia?",
     a: "Puedes radicar una PQRD en la Superintendencia Nacional de Salud a través de supersalud.gov.co, o acudir a la Secretaría de Salud de tu ciudad. Guarda publicidad, recibos, mensajes y cualquier documento que sirva como evidencia.",
+  },
+  {
+    q: "¿Cómo verificar una clínica de cirugía plástica en Cali?",
+    a: "Además de consultar el REPS y el ReTHUS, verifica que la dirección de la sede coincida con la dirección publicada, que el servicio de cirugía plástica esté habilitado en esa sede y que puedas visitar el quirófano y el área de recuperación. En Cali, la Secretaría de Salud municipal es la autoridad de vigilancia; también puedes radicar una PQRD en la Superintendencia Nacional de Salud.",
   },
 ];
 
@@ -262,8 +271,8 @@ export const officialSources: OfficialSource[] = [
   },
   {
     entity: "Ministerio de Salud y Protección Social",
-    label: "Resolución 2808 de 2022: cirugía plástica estética y reconstructiva",
-    url: "https://www.minsalud.gov.co/Normatividad_Nuevo/Resoluci%C3%B3n%20No.%202808%20de%202022.pdf",
+    label: "Instituciones Prestadoras de Salud acreditadas",
+    url: "https://minsalud.gov.co/salud/CAS/Paginas/instituciones-prestadoras-de-salud-ips-acreditadas.aspx",
   },
   {
     entity: "Ministerio de Salud y Protección Social",

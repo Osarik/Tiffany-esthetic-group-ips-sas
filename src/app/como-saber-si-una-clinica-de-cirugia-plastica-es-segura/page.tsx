@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
+import InteractiveChecklist from "@/components/safety/InteractiveChecklist";
 import { buildMetadata } from "@/lib/metadata";
 import { clinicData } from "@/data/clinic";
 import {
   safetySteps,
   safetyRequirements,
-  warningSigns,
+  eliminatoryWarningSigns,
+  cumulativeWarningSigns,
   safetyChecklist,
   safetyFaqs,
   officialSources,
   medicalReviewer,
   LAST_REVIEWED,
+  LAST_REVIEWED_LABEL,
 } from "@/data/safety-guide";
 
 const SITE_URL = "https://www.clinicatiffany.com";
@@ -42,6 +46,11 @@ const jsonLd = {
       about: { "@id": `${SITE_URL}/#business` },
       mainEntityOfPage: { "@id": `${SITE_URL}${PATH}#webpage` },
       audience: { "@type": "Patient" },
+      spatialCoverage: { "@type": "City", name: "Cali" },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: [".respuesta-corta"],
+      },
       citation: officialSources.map((source) => source.url),
       dateModified: LAST_REVIEWED,
       lastReviewed: LAST_REVIEWED,
@@ -104,7 +113,8 @@ const jsonLd = {
 };
 
 const toc = [
-  { href: "#que-hace-segura", label: "Qué hace segura a una clínica" },
+  { href: "#datos-clinica", label: "Datos y ubicación en Cali" },
+  { href: "#que-hace-segura", label: "Mínimos de seguridad" },
   { href: "#pasos", label: "Los 6 pasos de verificación" },
   { href: "#requisitos", label: "Requisitos en Colombia" },
   { href: "#alertas", label: "Señales de alerta" },
@@ -142,7 +152,7 @@ function BlockHeader({
 }) {
   return (
     <div className="max-w-3xl mx-auto text-center mb-12">
-      <span className="text-primary font-body font-semibold text-xs tracking-[0.2em] uppercase">
+      <span className="text-[#1B6E66] font-body font-semibold text-xs tracking-[0.2em] uppercase">
         {label}
       </span>
       <h2 className="mt-3 font-heading font-bold text-3xl md:text-4xl text-text-dark leading-tight text-balance">
@@ -153,45 +163,6 @@ function BlockHeader({
           {intro}
         </p>
       )}
-    </div>
-  );
-}
-
-function ScheduleCta({
-  title,
-  text,
-  secondary,
-}: {
-  title: string;
-  text: string;
-  secondary?: { href: string; label: string };
-}) {
-  return (
-    <div className="mt-10 rounded-2xl border border-primary/20 bg-white p-6 md:p-8 text-center shadow-sm">
-      <h3 className="font-heading font-bold text-text-dark text-xl md:text-2xl text-balance">
-        {title}
-      </h3>
-      <p className="mt-2 max-w-2xl mx-auto text-sm md:text-base text-text-main/80 font-body leading-relaxed">
-        {text}
-      </p>
-      <div className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
-        <a
-          href={WHATSAPP}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4A44] px-7 py-3 text-sm font-body font-bold text-white no-underline transition-colors hover:bg-[#17675E]"
-        >
-          Agendar valoración médica
-        </a>
-        {secondary && (
-          <Link
-            href={secondary.href}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0F4A44]/25 px-7 py-3 text-sm font-body font-semibold text-[#0F4A44] no-underline transition-colors hover:bg-[#0F4A44]/5"
-          >
-            {secondary.label}
-          </Link>
-        )}
-      </div>
     </div>
   );
 }
@@ -208,18 +179,22 @@ export default function ClinicaSeguraPage() {
         {/* HERO */}
         <section className="relative overflow-hidden bg-gradient-to-br from-[#0F4A44] via-[#17675E] to-[#2FA79C] pt-32 pb-20 md:pt-40 md:pb-28">
           <div className="absolute inset-0" aria-hidden="true">
-            <img
+            <Image
               src="/images/19.webp"
               alt="Quirófano habilitado de Tiffany Esthetic Group IPS en Cali"
-              className="w-full h-full object-cover"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to right, rgba(15,74,68,0.96) 0%, rgba(15,74,68,0.9) 45%, rgba(23,103,94,0.72) 70%, rgba(47,167,156,0.4) 100%)",
+                  "linear-gradient(to right, rgba(15,74,68,0.97) 0%, rgba(15,74,68,0.95) 45%, rgba(15,74,68,0.88) 72%, rgba(15,74,68,0.72) 100%)",
               }}
             />
+            <div className="absolute inset-0 bg-[#0A2A26]/35" />
           </div>
           <div
             className="absolute inset-0 opacity-[0.06]"
@@ -254,46 +229,49 @@ export default function ClinicaSeguraPage() {
                 Elegir dónde operarte es una decisión de salud, no de precio.
                 Antes de pagar una reserva o firmar un consentimiento, puedes
                 verificar en registros públicos si la clínica está habilitada y
-                si quien te va a operar es realmente cirujano plástico. Esta
-                guía reúne los seis controles que separan una clínica segura de
-                una que solo parece seria.
+                si quien te va a operar es realmente cirujano plástico. Esta guía
+                reúne los controles mínimos que deberías comprobar antes de
+                operarte.
               </p>
 
-              <div className="mt-8 max-w-3xl rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm p-6">
+              <div className="respuesta-corta mt-8 max-w-3xl rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm p-6">
                 <p className="font-body font-bold text-white text-xs uppercase tracking-[0.16em]">
                   Respuesta corta
                 </p>
                 <p className="mt-2 text-white/85 font-body leading-relaxed">
-                  Una clínica de cirugía plástica es segura cuando puedes
-                  verificar tres cosas en registros oficiales: que la IPS esté
-                  habilitada en el REPS, que el cirujano esté inscrito en el
-                  ReTHUS con la especialidad de cirugía plástica, y que el
-                  procedimiento se realice en un quirófano habilitado con
-                  anestesiólogo y área de recuperación. Si alguna de las tres no
-                  se puede comprobar, no sigas.
+                  Estos son los mínimos que debe cumplir una clínica: IPS
+                  habilitada en el REPS, cirujano con la especialidad registrada
+                  en el ReTHUS y procedimiento en un quirófano habilitado con
+                  anestesiólogo y área de recuperación. Si falta uno, no avances.
+                  Cumplirlos reduce riesgos, pero no garantiza un resultado ni
+                  elimina todos los riesgos.
                 </p>
               </div>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <a
-                  href={WHATSAPP}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#pasos"
                   className="inline-flex items-center justify-center gap-2 bg-white text-[#0F4A44] font-body font-bold px-8 py-3.5 rounded-full hover:bg-white/90 transition-all duration-300 text-base shadow-lg shadow-black/20 no-underline"
                 >
-                  Agenda tu valoración médica
+                  Empezar la verificación
                 </a>
                 <a
-                  href="#pasos"
+                  href="#datos-clinica"
                   className="inline-flex items-center justify-center gap-2 border-2 border-white/40 text-white font-body font-semibold px-8 py-3.5 rounded-full hover:bg-white/10 transition-all duration-300 text-base no-underline"
                 >
-                  Ver los 6 pasos
+                  Ver datos de la clínica
                 </a>
               </div>
 
-              <p className="mt-5 text-xs text-white/50 font-body">
-                Contenido educativo, actualizado el {LAST_REVIEWED}. No sustituye
-                una valoración médica presencial.
+              <p className="mt-5 max-w-2xl text-xs text-white/65 font-body leading-relaxed">
+                <strong className="text-white/85">Transparencia:</strong> esta
+                guía la escribe Tiffany Esthetic Group IPS, una clínica de
+                cirugía plástica en Cali. Los criterios se aplican a cualquier
+                clínica, incluida la nuestra.
+              </p>
+              <p className="mt-2 text-xs text-white/70 font-body">
+                Contenido educativo, actualizado el {LAST_REVIEWED_LABEL}. No
+                sustituye una valoración médica presencial.
               </p>
             </div>
           </Container>
@@ -308,7 +286,7 @@ export default function ClinicaSeguraPage() {
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="inline-block rounded-full border border-silver/30 px-4 py-2 text-xs font-body text-text-main/70 no-underline transition-colors hover:border-primary/40 hover:text-primary"
+                      className="inline-block rounded-full border border-silver/30 px-4 py-2 text-xs font-body text-text-main/70 no-underline transition-colors hover:border-primary/40 hover:text-[#1B6E66]"
                     >
                       {item.label}
                     </a>
@@ -316,6 +294,135 @@ export default function ClinicaSeguraPage() {
                 ))}
               </ul>
             </nav>
+          </Container>
+        </section>
+
+        {/* DATOS Y TRANSPARENCIA */}
+        <section
+          id="datos-clinica"
+          className="scroll-mt-24 border-b border-silver/20 bg-[#FBFBF9] py-12 md:py-16"
+        >
+          <Container>
+            <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch">
+              <div className="rounded-2xl border border-silver/20 bg-white p-6 md:p-8">
+                <span className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-[#1B6E66]">
+                  Transparencia y datos verificables
+                </span>
+                <h2 className="mt-3 font-heading text-2xl font-bold text-text-dark md:text-3xl">
+                  Quién escribe esta guía y dónde estamos en Cali
+                </h2>
+                <p className="mt-3 text-sm text-text-main/80 font-body leading-relaxed">
+                  Esta guía la escribe Tiffany Esthetic Group IPS, una clínica de{" "}
+                  <Link
+                    href="/servicios"
+                    className="font-semibold text-[#1B6E66] underline decoration-[#1B6E66]/30 underline-offset-2 hover:text-[#0F4A44]"
+                  >
+                    cirugía plástica en Cali
+                  </Link>
+                  . Los criterios se aplican a cualquier clínica, incluida la
+                  nuestra. Publicamos nuestros datos para que puedas contrastarlos
+                  en los registros oficiales.
+                </p>
+
+                <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <dt className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-text-main/75">
+                      Dirección
+                    </dt>
+                    <dd className="mt-1 text-sm font-body text-text-dark leading-relaxed">
+                      <a
+                        href={clinicData.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-text-dark no-underline hover:text-[#1B6E66]"
+                      >
+                        {clinicData.streetAddress}, {clinicData.city}
+                      </a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-text-main/75">
+                      Teléfono
+                    </dt>
+                    <dd className="mt-1 text-sm font-body text-text-dark">
+                      <a
+                        href={`tel:${clinicData.phone.replace(/\s+/g, "")}`}
+                        className="text-text-dark no-underline hover:text-[#1B6E66]"
+                      >
+                        {clinicData.phone}
+                      </a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-text-main/75">
+                      Correo
+                    </dt>
+                    <dd className="mt-1 text-sm font-body text-text-dark">
+                      <a
+                        href={`mailto:${clinicData.email}`}
+                        className="break-all text-text-dark no-underline hover:text-[#1B6E66]"
+                      >
+                        {clinicData.email}
+                      </a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-body text-[10px] font-bold uppercase tracking-[0.14em] text-text-main/75">
+                      Horario
+                    </dt>
+                    <dd className="mt-1 space-y-0.5 text-sm font-body text-text-dark">
+                      {clinicData.hours.map((hour) => (
+                        <p key={hour.day}>
+                          <span className="text-text-main/70">{hour.day}:</span>{" "}
+                          {hour.time}
+                        </p>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-silver/20 pt-4">
+                  <a
+                    href="https://prestadores.minsalud.gov.co/habilitacion"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-body text-xs font-semibold text-[#1B6E66] no-underline hover:text-[#0F4A44]"
+                  >
+                    Verificar en REPS ↗
+                  </a>
+                  <a
+                    href="http://web.sispro.gov.co/THS/Cliente/ConsultasPublicas/ConsultaPublicaDeTHxIdentificacion.aspx"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-body text-xs font-semibold text-[#1B6E66] no-underline hover:text-[#0F4A44]"
+                  >
+                    Verificar en ReTHUS ↗
+                  </a>
+                  <a
+                    href={clinicData.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-body text-xs font-semibold text-[#1B6E66] no-underline hover:text-[#0F4A44]"
+                  >
+                    Abrir en Google Maps ↗
+                  </a>
+                </div>
+              </div>
+
+              <div className="min-h-[320px] overflow-hidden rounded-2xl border border-silver/20 bg-white shadow-sm">
+                <iframe
+                  src={clinicData.mapEmbedUrl}
+                  width="100%"
+                  height="100%"
+                  className="block min-h-[320px] w-full"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Ubicación de Tiffany Esthetic Group IPS en Cali"
+                />
+              </div>
+            </div>
           </Container>
         </section>
 
@@ -366,9 +473,23 @@ export default function ClinicaSeguraPage() {
                 href="https://www.minsalud.gov.co/salud/CAS/paginas/seguridad-del-paciente.aspx"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary font-semibold hover:underline"
+                className="text-[#1B6E66] font-semibold hover:underline"
               >
                 Consultar la definición oficial
+              </a>
+              .
+            </p>
+            <p className="mt-3 text-sm md:text-base text-text-main/85 font-body leading-relaxed">
+              La habilitación es el mínimo legal, no una garantía de resultado.
+              La acreditación en salud es un nivel superior voluntario: si la
+              clínica la tiene, es una señal adicional que puedes consultar.{" "}
+              <a
+                href="https://minsalud.gov.co/salud/CAS/Paginas/instituciones-prestadoras-de-salud-ips-acreditadas.aspx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#1B6E66] font-semibold hover:underline"
+              >
+                Ver instituciones acreditadas
               </a>
               .
             </p>
@@ -379,7 +500,7 @@ export default function ClinicaSeguraPage() {
         <Block id="pasos" className="bg-[#FBFBF9]">
           <BlockHeader
             label="Verificación paso a paso"
-            title="Los 6 pasos para saber si una clínica es segura"
+            title="Los 6 pasos para verificar una clínica"
             intro="Hazlos en este orden. Cada paso descarta un riesgo distinto y todos se pueden comprobar sin conocimientos técnicos."
           />
 
@@ -391,7 +512,7 @@ export default function ClinicaSeguraPage() {
                 className="scroll-mt-24 rounded-2xl border border-silver/20 bg-white p-6 md:p-8 shadow-sm"
               >
                 <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white font-heading font-bold text-sm">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0F4A44] text-white font-heading font-bold text-sm">
                     {step.number}
                   </span>
                   <div>
@@ -411,7 +532,7 @@ export default function ClinicaSeguraPage() {
                       className="flex items-start gap-2.5 text-sm text-text-main/80 font-body leading-relaxed"
                     >
                       <svg
-                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#1B6E66]"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -453,12 +574,21 @@ export default function ClinicaSeguraPage() {
             ))}
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            <ScheduleCta
-              title="¿Ya verificaste los seis pasos?"
-              text="Si tu caso requiere una cirugía, el siguiente paso es una valoración presencial. Revisamos tus antecedentes, tus exámenes y te explicamos riesgos y alternativas."
-              secondary={{ href: "/instalaciones", label: "Ver instalaciones" }}
-            />
+          <div className="max-w-4xl mx-auto mt-8 rounded-2xl border border-silver/20 bg-white p-6 text-center md:p-8">
+            <h3 className="font-heading font-bold text-text-dark text-xl">
+              Ya tienes los seis controles
+            </h3>
+            <p className="mt-2 max-w-2xl mx-auto text-sm text-text-main/80 font-body leading-relaxed">
+              El siguiente paso es el checklist interactivo. Marca lo que ya
+              verificaste, guarda tu progreso y comparte el resultado si quieres
+              orientación.
+            </p>
+            <Link
+              href="#checklist"
+              className="mt-4 inline-flex items-center justify-center rounded-full border border-[#0F4A44]/25 px-6 py-3 text-sm font-body font-semibold text-[#0F4A44] no-underline transition-colors hover:bg-[#0F4A44]/5"
+            >
+              Ir al checklist →
+            </Link>
           </div>
         </Block>
 
@@ -500,96 +630,146 @@ export default function ClinicaSeguraPage() {
             </table>
           </div>
 
-          <p className="max-w-4xl mx-auto mt-4 text-xs text-text-main/60 font-body">
+          <p className="max-w-4xl mx-auto mt-4 text-xs text-text-main/70 font-body">
             Fuente:{" "}
             <a
               href="https://www.minsalud.gov.co/Normatividad_Nuevo/Resoluci%C3%B3n%20No.%203100%20de%202019.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-[#1B6E66] hover:underline"
             >
               Resolución 3100 de 2019, Ministerio de Salud y Protección Social
             </a>
             .
           </p>
+
+          <div className="max-w-4xl mx-auto mt-6 rounded-2xl border border-silver/20 bg-[#FBFBF9] p-5 md:p-6">
+            <p className="font-body text-sm text-text-main/80 leading-relaxed">
+              Si ya estás comparando procedimientos concretos, revisa también{" "}
+              <Link
+                href="/rinoplastia"
+                className="font-semibold text-[#1B6E66] underline decoration-[#1B6E66]/30 underline-offset-2 hover:text-[#0F4A44]"
+              >
+                rinoplastia en Cali
+              </Link>
+              ,{" "}
+              <Link
+                href="/lipoescultura-lipoinyeccion-glutea-cali"
+                className="font-semibold text-[#1B6E66] underline decoration-[#1B6E66]/30 underline-offset-2 hover:text-[#0F4A44]"
+              >
+                lipoescultura con lipoinyección glútea
+              </Link>
+              ,{" "}
+              <Link
+                href="/mamoplastia-aumento"
+                className="font-semibold text-[#1B6E66] underline decoration-[#1B6E66]/30 underline-offset-2 hover:text-[#0F4A44]"
+              >
+                aumento mamario
+              </Link>{" "}
+              o las{" "}
+              <Link
+                href="/preguntas-frecuentes"
+                className="font-semibold text-[#1B6E66] underline decoration-[#1B6E66]/30 underline-offset-2 hover:text-[#0F4A44]"
+              >
+                preguntas frecuentes
+              </Link>
+              . La seguridad de la sede se verifica antes de decidir el
+              procedimiento.
+            </p>
+          </div>
         </Block>
 
         {/* ALERTAS */}
         <Block id="alertas" className="bg-[#FBFBF9]">
           <BlockHeader
             label="Señales de alerta"
-            title="Cómo identificar una clínica clandestina"
-            intro="Estas señales no son definitivas por sí solas, pero varias juntas describen un riesgo alto. Si reconoces tres o más, no te operes ahí."
+            title="Separa lo eliminatorio de lo acumulativo"
+            intro="No todas las señales pesan igual. Algunas bastan para detenerte; otras suman riesgo y no se compensan con una fachada moderna. No uses una regla de «tres o más»."
           />
 
-          <div className="max-w-4xl mx-auto rounded-2xl border border-red-200 bg-red-50 p-6 md:p-8">
-            <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
-              {warningSigns.map((sign) => (
-                <li
-                  key={sign}
-                  className="flex items-start gap-2.5 text-sm text-red-900 font-body leading-relaxed"
-                >
-                  <svg
-                    className="mt-0.5 h-4 w-4 shrink-0 text-red-500"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+          <div className="max-w-4xl mx-auto grid gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-6 md:p-7">
+              <span className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-red-700">
+                Eliminatorias
+              </span>
+              <h3 className="mt-2 font-heading text-xl font-bold text-red-950">
+                Si aparece una sola, no te operes ahí
+              </h3>
+              <ul className="mt-4 space-y-3">
+                {eliminatoryWarningSigns.map((sign) => (
+                  <li
+                    key={sign}
+                    className="flex items-start gap-2.5 text-sm text-red-900 font-body leading-relaxed"
                   >
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                  <span>{sign}</span>
-                </li>
-              ))}
-            </ul>
+                    <svg
+                      className="mt-0.5 h-4 w-4 shrink-0 text-red-500"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                    <span>{sign}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 md:p-7">
+              <span className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-amber-800">
+                Riesgo acumulativo
+              </span>
+              <h3 className="mt-2 font-heading text-xl font-bold text-amber-950">
+                No son eliminatorias por sí solas, pero suman
+              </h3>
+              <ul className="mt-4 space-y-3">
+                {cumulativeWarningSigns.map((sign) => (
+                  <li
+                    key={sign}
+                    className="flex items-start gap-2.5 text-sm text-amber-950 font-body leading-relaxed"
+                  >
+                    <svg
+                      className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    <span>{sign}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
+
+          <p className="max-w-4xl mx-auto mt-5 font-body text-xs leading-relaxed text-text-main/70">
+            Una clínica que no está en el REPS ya queda descartada por sí sola.
+            No necesitas sumar tres señales para decidir no operarte allí.
+          </p>
         </Block>
 
         {/* CHECKLIST */}
         <Block id="checklist" className="bg-white">
           <BlockHeader
             label="Antes de decidir"
-            title="Checklist para revisar antes de una cirugía plástica"
-            intro="Si puedes marcar las doce casillas, tienes una base sólida para decidir. Si alguna queda sin marcar, pregunta antes de pagar."
+            title="Checklist interactivo antes de una cirugía plástica"
+            intro="Marca las verificaciones que ya hiciste. Tu progreso se guarda en este navegador y puedes descargarlo o enviarlo por WhatsApp para orientar tu caso."
           />
 
-          <div className="max-w-4xl mx-auto rounded-2xl border border-silver/20 bg-[#FBFBF9] p-6 md:p-8">
-            <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
-              {safetyChecklist.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-sm text-text-main/85 font-body leading-relaxed"
-                >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 border-primary/40 bg-white">
-                    <svg
-                      className="h-3 w-3 text-primary"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           <div className="max-w-4xl mx-auto">
-            <ScheduleCta
-              title="Si marcaste la mayoría, estás lista para la valoración"
-              text="Una consulta presencial resuelve las dudas que quedan y permite definir si el procedimiento es adecuado para tu caso."
-              secondary={{ href: "/equipo", label: "Conocer al equipo" }}
-            />
+            <InteractiveChecklist items={safetyChecklist} />
           </div>
         </Block>
 
@@ -669,9 +849,14 @@ export default function ClinicaSeguraPage() {
                   label: "Contacto",
                   value: `${clinicData.phone} · ${clinicData.email}`,
                 },
+                {
+                  label: "Horario",
+                  value:
+                    "Lunes a viernes, 8:00 a. m. – 5:00 p. m. · Sábado, 8:00 a. m. – 12:00 m.",
+                },
               ].map((item) => (
                 <div key={item.label} className="bg-white p-5">
-                  <dt className="text-[11px] font-body font-semibold uppercase tracking-wider text-primary">
+                  <dt className="text-[11px] font-body font-semibold uppercase tracking-wider text-[#1B6E66]">
                     {item.label}
                   </dt>
                   <dd className="mt-1.5 text-sm font-body text-text-dark leading-relaxed">
@@ -691,7 +876,7 @@ export default function ClinicaSeguraPage() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex items-center justify-center rounded-xl border border-silver/30 bg-[#FBFBF9] px-4 py-3 text-sm font-body font-semibold text-text-dark no-underline transition-colors hover:border-primary/40 hover:text-primary"
+                  className="inline-flex items-center justify-center rounded-xl border border-silver/30 bg-[#FBFBF9] px-4 py-3 text-sm font-body font-semibold text-text-dark no-underline transition-colors hover:border-primary/40 hover:text-[#1B6E66]"
                 >
                   {link.label}
                 </Link>
@@ -700,12 +885,10 @@ export default function ClinicaSeguraPage() {
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
               <a
-                href={WHATSAPP}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`tel:${clinicData.phone.replace(/\s+/g, "")}`}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4A44] px-7 py-3 text-sm font-body font-bold text-white no-underline transition-colors hover:bg-[#17675E]"
               >
-                Agendar valoración médica
+                Llamar a la clínica
               </a>
               <Link
                 href="/preguntas-frecuentes"
@@ -716,13 +899,13 @@ export default function ClinicaSeguraPage() {
             </div>
 
             <div className="mt-6 rounded-xl border border-silver/30 bg-[#FBFBF9] p-5">
-              <p className="text-[11px] font-body font-semibold uppercase tracking-wider text-primary">
+              <p className="text-[11px] font-body font-semibold uppercase tracking-wider text-[#1B6E66]">
                 Revisión médica
               </p>
               <p className="mt-2 text-sm text-text-main/80 font-body leading-relaxed">
                 {medicalReviewer
                   ? `Revisado por ${medicalReviewer.name}, ${medicalReviewer.title}. ReTHUS ${medicalReviewer.rethus}.`
-                  : `Contenido revisado por el equipo médico de ${clinicData.legalName}. Última actualización: ${LAST_REVIEWED}.`}
+                  : `Contenido revisado por el equipo médico de ${clinicData.legalName}. Última actualización: ${LAST_REVIEWED_LABEL}.`}
               </p>
             </div>
           </div>
@@ -741,7 +924,7 @@ export default function ClinicaSeguraPage() {
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading font-semibold text-text-dark text-base md:text-lg">
                   <span>{faq.q}</span>
                   <svg
-                    className="h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180"
+                    className="h-5 w-5 shrink-0 text-[#1B6E66] transition-transform duration-300 group-open:rotate-180"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -778,11 +961,11 @@ export default function ClinicaSeguraPage() {
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm md:text-base font-body font-semibold text-text-dark hover:text-primary transition-colors"
+                    className="text-sm md:text-base font-body font-semibold text-text-dark hover:text-[#1B6E66] transition-colors"
                   >
                     {source.label}
                   </a>
-                  <p className="text-xs text-text-main/60 font-body mt-0.5">
+                  <p className="text-xs text-text-main/75 font-body mt-0.5">
                     {source.entity}
                   </p>
                 </div>
@@ -803,15 +986,23 @@ export default function ClinicaSeguraPage() {
                 exámenes y explicarte riesgos y alternativas. Sin presión y con
                 toda la información.
               </p>
-              <a
-                href={WHATSAPP}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-10 py-4 text-lg font-body font-bold text-[#0F4A44] no-underline shadow-xl shadow-black/20 transition-all duration-300 hover:bg-white/90 hover:scale-105"
-              >
-                Agendar valoración médica
-              </a>
-              <p className="mt-6 text-sm text-white/60 font-body">
+              <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+                <a
+                  href={WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-body font-bold text-[#0F4A44] no-underline shadow-xl shadow-black/20 transition-all duration-300 hover:bg-white/90"
+                >
+                  Agendar valoración por WhatsApp
+                </a>
+                <a
+                  href={`tel:${clinicData.phone.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-8 py-3.5 text-base font-body font-semibold text-white no-underline transition-colors hover:bg-white/10"
+                >
+                  Llamar a la clínica
+                </a>
+              </div>
+              <p className="mt-6 text-sm text-white/70 font-body">
                 {clinicData.legalName} · NIT {clinicData.nit} · REPS{" "}
                 {clinicData.reps} · {clinicData.locality}, {clinicData.region}
               </p>
@@ -822,7 +1013,7 @@ export default function ClinicaSeguraPage() {
         {/* DISCLAIMER */}
         <section className="bg-white py-10">
           <Container>
-            <p className="max-w-4xl mx-auto text-xs text-text-main/60 font-body leading-relaxed text-center">
+            <p className="max-w-4xl mx-auto text-xs text-text-main/75 font-body leading-relaxed text-center">
               Esta guía es educativa y no sustituye una consulta médica. La
               verificación de registros debe hacerse en las fuentes oficiales
               enlazadas. Los resultados de cualquier procedimiento varían según
