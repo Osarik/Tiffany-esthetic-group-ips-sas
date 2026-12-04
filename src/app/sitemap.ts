@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1 },
     { path: "/resultados", priority: 0.9 },
     { path: "/servicios", priority: 0.9 },
+    { path: "/cirugia-plastica-cali", priority: 0.95 },
     { path: "/instalaciones", priority: 0.8 },
     { path: "/equipo", priority: 0.8 },
     { path: "/preguntas-frecuentes", priority: 0.8 },

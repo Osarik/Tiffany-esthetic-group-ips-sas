@@ -68,6 +68,7 @@
 ## Páginas del sitio
 
 - [Inicio](https://www.clinicatiffany.com/): Hero con video, datos clave, servicios, resultados, instalaciones, equipo, FAQ y CTA.
+- [Cirugía plástica en Cali](https://www.clinicatiffany.com/cirugia-plastica-cali): Hub institucional con procedimientos, instalaciones, ubicación, criterios para elegir una clínica y preguntas frecuentes.
 - [Servicios](https://www.clinicatiffany.com/servicios): Catálogo interactivo de procedimientos.
 - [Resultados](https://www.clinicatiffany.com/resultados): Galería interactiva de resultados reales antes y después.
 - [Instalaciones](https://www.clinicatiffany.com/instalaciones): Quirófanos, sala de cirugía, esterilización y recuperación.

@@ -204,6 +204,12 @@ export default function ServiciosPage() {
               <p className="mt-6 text-xs text-white/40 font-body max-w-md">
                 Todo procedimiento requiere una valoración médica presencial obligatoria.
               </p>
+              <Link
+                href="/cirugia-plastica-cali"
+                className="mt-4 inline-flex font-body text-sm font-semibold text-white/70 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+              >
+                Guía de cirugía plástica en Cali →
+              </Link>
             </div>
           </Container>
         </section>
