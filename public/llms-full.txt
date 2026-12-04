@@ -83,6 +83,9 @@ These standalone pages detail individual procedures and are not counted in the 2
 - **Blepharoplasty** `/blefaroplastia` — Eyelid surgery for excess skin and under-eye bags, rejuvenating the gaze.
 - **Facelift** `/lifting-facial` — Facial and neck rejuvenation for skin laxity.
 - **Lipoescultura in Cali** `/lipoescultura-lipoinyeccion-glutea-cali` — Gluteal fat transfer body contouring, with a location page for patients in Cali.
+- **Glute augmentation in Cali** `/aumento-de-gluteos-cali` - Gluteal fat grafting (lipoinjection), how it differs from liposculpture, recovery care and official safety sources.
+- **Glute implants in Cali** `/aumento-de-gluteos-con-implantes-cali` - Gluteoplasty with silicone implants: comparison with fat transfer, recovery care, risks and INVIMA traceability.
+- **Facial rejuvenation in Cali** `/rejuvenecimiento-facial-cali` - Facelift, rhytidoplasty and blepharoplasty: zone-based guide, recovery care and official sources.
 - **Liposuction + Augmentation** `/liposuccion-aumento` — Body contouring liposuction with volume enhancement through autologous fat transfer.
 - **Liposuction + Lipectomy** `/liposuccion-lipectomia` — Body reshaping combining liposuction, lipectomy and autologous fat transfer.
 - **Liposuction + Breast Lift** `/liposuccion-pexia-mamaria` — Body contouring and breast lift in a single procedure.
@@ -102,11 +105,14 @@ Main pages and their content:
 - `/equipo` — Medical team gallery.
 - `/preguntas-frecuentes` — FAQ grouped by category (procedures, licensing, surgical process, medical assessment, facilities, post-op care, team, pricing).
 - `/como-saber-si-una-clinica-de-cirugia-plastica-es-segura` — Patient safety guide: how to verify a plastic surgery clinic (REPS, ReTHUS, SCCP, facilities, red flags).
+- `/aumento-de-gluteos-cali` - Glute augmentation with fat grafting: differences from liposculpture, official safety standards, recovery care and FAQ.
+- `/aumento-de-gluteos-con-implantes-cali` - Gluteoplasty with silicone implants: comparison with fat transfer, recovery, risks and implant traceability.
+- `/rejuvenecimiento-facial-cali` - Facial rejuvenation with facelift, rhytidoplasty and blepharoplasty: zone-based guide, recovery care and risks.
 - `/politica-de-privacidad` — Personal data policy (Ley 1581/2012, Habeas Data rights).
 - `/terminos-y-condiciones` — Terms and conditions, medical disclaimer, jurisdiction of Cali.
 - `/derechos-y-deberes` — Patient rights and duties (Res. 434/2012).
 - `/politica-de-cookies` — Cookie types, legal basis and management.
-- Service routes: `/lipoescultura`, `/lipectomia`, `/lipo-lipectomia`, `/mamoplastia-aumento`, `/pexia-mamaria`, `/ginecomastia`, `/gigantomastia`, `/rinoplastia`, `/hernia`, `/ritidoplastia-completa`, `/lipo-protesis-aumento`, and more (24 catalog procedures plus 6 additional service pages).
+- Service routes: `/lipoescultura`, `/lipectomia`, `/lipo-lipectomia`, `/mamoplastia-aumento`, `/pexia-mamaria`, `/ginecomastia`, `/gigantomastia`, `/rinoplastia`, `/hernia`, `/ritidoplastia-completa`, `/lipo-protesis-aumento`, and more (24 catalog procedures plus 9 additional service pages).
 
 ## 6. Frequently asked questions
 
@@ -218,6 +224,9 @@ Estas páginas independientes desarrollan procedimientos individuales con más d
 - **Blefaroplastia** `/blefaroplastia` — Cirugía de párpados para exceso de piel y bolsas, rejuvenecimiento de la mirada.
 - **Lifting facial** `/lifting-facial` — Rejuvenecimiento de rostro y cuello frente a la flacidez.
 - **Lipoescultura en Cali** `/lipoescultura-lipoinyeccion-glutea-cali` — Moldeamiento corporal con transferencia de grasa autóloga, con página de ubicación para pacientes en Cali.
+- **Aumento de glúteos en Cali** `/aumento-de-gluteos-cali` — Lipoinyección glútea con grasa autóloga: diferencias con la lipoescultura, cuidados y fuentes oficiales de seguridad.
+- **Aumento de glúteos con implantes en Cali** `/aumento-de-gluteos-con-implantes-cali` — Gluteoplastia con implantes de silicona: comparación con lipoinyección, cuidados, riesgos y trazabilidad INVIMA.
+- **Rejuvenecimiento facial en Cali** `/rejuvenecimiento-facial-cali` — Lifting, ritidoplastia y blefaroplastia: guía por zonas, cuidados, riesgos y fuentes oficiales.
 - **Liposucción + aumento** `/liposuccion-aumento` — Liposucción de contorno corporal con aumento de volumen por transferencia de grasa autóloga.
 - **Liposucción + lipectomía** `/liposuccion-lipectomia` — Remodelación corporal con liposucción, lipectomía y transferencia de grasa autóloga.
 - **Liposucción + pexia mamaria** `/liposuccion-pexia-mamaria` — Contorno corporal y elevación mamaria en un solo procedimiento.
@@ -235,11 +244,14 @@ Estas páginas independientes desarrollan procedimientos individuales con más d
 - `/equipo` — Galería del equipo médico.
 - `/preguntas-frecuentes` — FAQ por categorías (procedimientos, habilitación, proceso quirúrgico, valoración, instalaciones, postoperatorio, equipo, precios).
 - `/como-saber-si-una-clinica-de-cirugia-plastica-es-segura` — Guía de seguridad: cómo verificar una clínica de cirugía plástica (REPS, ReTHUS, SCCP, instalaciones y señales de alerta).
+- `/aumento-de-gluteos-cali` — Aumento de glúteos con lipoinyección: diferencias con la lipoescultura, estándares oficiales de seguridad, cuidados y FAQ.
+- `/aumento-de-gluteos-con-implantes-cali` — Gluteoplastia con implantes de silicona: comparación con lipoinyección, recuperación, riesgos y trazabilidad del implante.
+- `/rejuvenecimiento-facial-cali` — Rejuvenecimiento facial con lifting, ritidoplastia y blefaroplastia: guía por zonas, cuidados y riesgos.
 - `/politica-de-privacidad` — Tratamiento de datos personales (Ley 1581/2012, derechos Habeas Data).
 - `/terminos-y-condiciones` — Términos, descargo médico y jurisdicción de Cali.
 - `/derechos-y-deberes` — Derechos y deberes del paciente (Res. 434/2012).
 - `/politica-de-cookies` — Tipos de cookies, base legal y gestión.
-- Rutas de servicios: `/lipoescultura`, `/lipectomia`, `/lipo-lipectomia`, `/mamoplastia-aumento`, `/pexia-mamaria`, `/ginecomastia`, `/gigantomastia`, `/rinoplastia`, `/hernia`, `/ritidoplastia-completa`, `/lipo-protesis-aumento` y más (24 procedimientos en el catálogo más 6 páginas de servicio específicas).
+- Rutas de servicios: `/lipoescultura`, `/lipectomia`, `/lipo-lipectomia`, `/mamoplastia-aumento`, `/pexia-mamaria`, `/ginecomastia`, `/gigantomastia`, `/rinoplastia`, `/hernia`, `/ritidoplastia-completa`, `/lipo-protesis-aumento` y más (24 procedimientos en el catálogo más 9 páginas de servicio específicas).
 
 ## 6. Preguntas frecuentes
 
