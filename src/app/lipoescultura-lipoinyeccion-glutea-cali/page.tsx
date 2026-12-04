@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata, clampDescription } from "@/lib/metadata";
 import Container from "@/components/ui/Container";
 import Heading from "@/components/ui/Heading";
@@ -57,7 +58,7 @@ const steps = [
   {
     number: "04",
     title: "Lipoinyección glútea",
-    desc: "Infiltración intramuscular de la grasa purificada mediante cánulas romas, respetando los planos anatómicos seguros.",
+    desc: "Infiltración subcutánea de la grasa purificada mediante cánulas romas, por encima de la fascia glútea y respetando los planos anatómicos seguros.",
   },
   {
     number: "05",
@@ -297,6 +298,29 @@ export default function LipoesculturaPage() {
             </div>
           </div>
         </Section>
+
+        <div className="bg-white">
+          <Container>
+            <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 md:flex md:items-center md:justify-between md:gap-6">
+              <div>
+                <p className="font-heading font-bold text-text-dark text-lg">
+                  ¿Tu objetivo principal es aumentar los glúteos?
+                </p>
+                <p className="mt-1 text-sm text-text-main/80 font-body leading-relaxed">
+                  La lipoinyección glútea es una técnica dentro de la
+                  lipoescultura. Revisa la guía específica para entender la
+                  diferencia y los cuidados recomendados.
+                </p>
+              </div>
+              <Link
+                href="/aumento-de-gluteos-cali"
+                className="mt-4 inline-flex shrink-0 items-center justify-center rounded-full bg-[#0F4A44] px-6 py-3 text-sm font-body font-bold text-white no-underline transition-colors hover:bg-[#17675E] md:mt-0"
+              >
+                Aumento de glúteos con lipoinyección →
+              </Link>
+            </div>
+          </Container>
+        </div>
 
         <Section id="proceso" className="bg-[#FBFBF9]">
           <SectionHeader

@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/aumento-de-gluteos-con-protesis-cali",
+        destination: "/aumento-de-gluteos-con-implantes-cali",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
